@@ -162,8 +162,8 @@ p { margin: 0; }
 .kpi + .kpi { padding-left: 14px; border-left: 1px solid var(--rule); }
 .kpi .v { font: 700 22px/1.15 var(--display); letter-spacing: -0.03em; }
 .kpi .k { font-size: 13px; color: var(--ink-3); margin-top: 3px; }
-.prices-wrap { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 24px; align-items: center; }
-@media (max-width: 760px) { .prices-wrap { grid-template-columns: 1fr; } }
+.prices-wrap { display: grid; grid-template-columns: 1fr minmax(0, 640px); gap: 28px; align-items: center; }
+@media (max-width: 980px) { .prices-wrap { grid-template-columns: 1fr; } }
 .prices-widget { min-width: 0; }
 .twr-note { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 .why { margin-top: 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--sheet); }
@@ -794,14 +794,14 @@ footer p { max-width: 70ch; justify-self: end; }
 <section class="block" id="prices">
   <div class="wrap prices-wrap">
     <div>
-      <h2 data-i18n="pr2.title">Ціни BTC і ETH зараз</h2>
-      <p class="lede" data-i18n="pr2.lede">Саме ці дві монети купує бот, коли ціна різко падає.</p>
+      <h2 data-i18n="pr2.title">Що якби купувати BTC і ETH щодня</h2>
+      <p class="lede" data-i18n="pr2.lede">Порахуйте, скільки дала б звичайна щоденна купівля за кілька років. Наш бот купує ті самі монети, але не щодня, а тільки на різких просіданнях, і продає кожну покупку з прибутком.</p>
     </div>
     <div class="prices-widget">
-      <iframe src="https://whatifstack.com/embed/price/?a=btc,eth&amp;l=uk&amp;th=auto"
-        width="100%" height="170" frameborder="0" loading="lazy"
-        title="Ціни BTC і ETH — WhatIfStack" style="border:0;max-width:420px"></iframe>
-      <p style="font-size:12px;margin:4px 0 0" data-i18n-html="pr2.src">Живі ціни: <a href="https://whatifstack.com/btc/">курс біткоїна на WhatIfStack</a></p>
+      <iframe src="https://whatifstack.com/embed/dca/?a=btc,eth&amp;l=uk&amp;amt=10&amp;y=5&amp;th=light"
+        width="100%" height="400" frameborder="0" loading="lazy"
+        title="DCA-калькулятор — WhatIfStack" style="border:0;max-width:640px"></iframe>
+      <p style="font-size:12px;margin:4px 0 0" data-i18n-html="pr2.src">Калькулятор: <a href="https://whatifstack.com/btc/">що якби щодня купувати біткоїн — WhatIfStack</a></p>
     </div>
   </div>
 </section>
@@ -924,7 +924,7 @@ const T = {
     'hero.title': 'Сітка на BTC і ETH.<span>Спот, без плечей.</span>',
     'hero.sub': 'Бот купує BTC та ETH на різких просіданнях і продає кожен ордер з прибутком 5–10%. Ви копіюєте угоди через Binance або BingX Copy Trading — гроші весь час лежать на вашому рахунку.',
     'trust.1': 'Без ліквідацій', 'trust.2': 'Зупинка в один клік', 'trust.3': 'Від $100',
-    'pr2.title': 'Ціни BTC і ETH зараз', 'pr2.src': 'Живі ціни: <a href="https://whatifstack.com/btc/">курс біткоїна на WhatIfStack</a>', 'pr2.lede': 'Саме ці дві монети купує бот, коли ціна різко падає.', 'why.note': 'Без впливу поповнень. Binance показує {b} — чому?', 'why.title': 'Чому Binance зараз показує іншу цифру',
+    'pr2.title': 'Що якби купувати BTC і ETH щодня', 'pr2.src': 'Калькулятор: <a href="https://whatifstack.com/btc/">що якби щодня купувати біткоїн — WhatIfStack</a>', 'pr2.lede': 'Порахуйте, скільки дала б звичайна щоденна купівля за кілька років. Наш бот купує ті самі монети, але не щодня, а тільки на різких просіданнях, і продає кожну покупку з прибутком.', 'why.note': 'Без впливу поповнень. Binance показує {b} — чому?', 'why.title': 'Чому Binance зараз показує іншу цифру',
     'why.p1': 'Наприкінці жовтня 2026 ми довнесли в портфель близько <b>$20 000</b>, і майже одразу ринок пішов вниз: з початку листопада до 4 грудня BTC впав приблизно з $76 000 до $48 600 (<b>−36%</b>), ETH — з $2 240 до $1 540 (<b>−31%</b>).',
     'why.p2': 'Binance рахує ROI як <b>весь PnL ÷ сьогоднішній капітал</b>. Тому він поділив на суму з поповненням і прибуток, зароблений до жовтня на меншому капіталі (+10,8% тоді перетворилися на ~+1,5%), і нинішню просадку, яка майже вся припала на нові гроші.',
     'why.p3': 'Ми показуємо <b>дохідність без впливу поповнень</b> (time-weighted, так рахують фонди): кожен період рахується на той капітал, який тоді реально працював. Для порівняння: копіювальник, який з нами з квітня, зараз приблизно на тому ж рівні, що й цей розрахунок.',
@@ -1034,7 +1034,7 @@ const T = {
     'hero.title': 'A grid on BTC and ETH.<span>Spot. No leverage.</span>',
     'hero.sub': 'The bot buys BTC and ETH on sharp dips and sells every order at 5–10% profit. You copy the trades through Binance or BingX Copy Trading — your money stays on your own account the whole time.',
     'trust.1': 'No liquidations', 'trust.2': 'Stop with one click', 'trust.3': 'From $100',
-    'pr2.title': 'BTC and ETH prices now', 'pr2.src': 'Live prices: <a href="https://whatifstack.com/btc/">Bitcoin price on WhatIfStack</a>', 'pr2.lede': 'These are the two coins the bot buys when the price drops sharply.', 'why.note': 'Excluding deposits. Binance shows {b} — why?', 'why.title': 'Why Binance shows a different number right now',
+    'pr2.title': 'What if you bought BTC and ETH every day', 'pr2.src': 'Calculator: <a href="https://whatifstack.com/btc/">what if you bought bitcoin every day — WhatIfStack</a>', 'pr2.lede': 'See what a plain daily purchase would have returned over a few years. Our bot buys the same coins, but only on sharp drops rather than every day, and sells each buy at a profit.', 'why.note': 'Excluding deposits. Binance shows {b} — why?', 'why.title': 'Why Binance shows a different number right now',
     'why.p1': 'In late October 2026 we added about <b>$20,000</b> to the portfolio, and the market turned down almost immediately: from early November to 4 December BTC fell from about $76,000 to $48,600 (<b>−36%</b>), ETH from $2,240 to $1,540 (<b>−31%</b>).',
     'why.p2': 'Binance calculates ROI as <b>total PnL ÷ today\'s capital</b>. So it divided by the larger sum both the profit made before October on smaller capital (+10.8% then became ~+1.5%) and the current drawdown, which fell almost entirely on the new money.',
     'why.p3': 'We show the <b>return excluding deposits</b> (time-weighted, the way funds report it): each period is measured on the capital that was actually working at the time. For comparison, a copier who has been with us since April is currently at about the same level as this figure.',
@@ -1171,7 +1171,7 @@ function setLang(l) {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   const pf = document.querySelector('#prices iframe');
-  if (pf) { const l = lang === 'en' ? 'en' : 'uk'; const u = `https://whatifstack.com/embed/price/?a=btc,eth&l=${l}&th=auto`; if (pf.getAttribute('src') !== u) pf.setAttribute('src', u); }
+  if (pf) { const l = lang === 'en' ? 'en' : 'uk'; const u = `https://whatifstack.com/embed/dca/?a=btc,eth&l=${l}&amt=10&y=5&th=light`; if (pf.getAttribute('src') !== u) pf.setAttribute('src', u); }
   $('#faqList').innerHTML = FAQ[lang].map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   renderLadder();
   if (DATA) renderAll();
